@@ -1,0 +1,7 @@
+{
+  "version" : "0.1.0",
+  "fhirVersion" : ["5.0.0"],
+  "date" : "20261220101619",
+  "name" : "inera.fhir.1177-on-fhir",
+  "jurisdiction" : "urn:iso:std:iso:3166#SE"
+}

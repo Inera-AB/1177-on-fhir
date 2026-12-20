@@ -1,0 +1,59 @@
+OneOneSevenSevenOnFhir : Validation Results
+=========================================
+
+err = 3, warn = 0, info = 36, broken links = 0
+$--
+Generated $--. FHIR version $-- for inera.fhir.1177-on-fhir#$-- (canonical = https://fhir.inera.se/ig/1177-on-fhir)
+ Build Errors : 0 / 0 / 0
+ /home/runner/work/1177-on-fhir/1177-on-fhir/fsh-generated/resources/CapabilityStatement-Producent1177FastaKontakter : 3 / 0 / 18
+ /home/runner/work/1177-on-fhir/1177-on-fhir/fsh-generated/resources/ImplementationGuide-inera.fhir.1177-on-fhir : 0 / 0 / 20
+</table>
+
+== n/a ==
+
+
+== fsh-generated/resources/CapabilityStatement-Producent1177FastaKontakter.json ==
+ERROR: CapabilityStatement.where(url = 'https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter'): Conformance resource /home/runner/work/1177-on-fhir/1177-on-fhir/fsh-generated/resources/CapabilityStatement-Producent1177FastaKontakter.json - the canonical URL (https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/Producent1177FastaKontakter) does not match the URL (https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter). Use the special-url parameter if you really mean for it not to match
+ERROR: CapabilityStatement.url: Resource id/url mismatch: Producent1177FastaKontakter/https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-care-manager.html' vid 'div/div/table/tbody/tr/td/a' för 'Fast kontakt' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-managing-team.html' vid 'div/div/table/tbody/tr/td/a' för 'Team' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html' vid 'div/div/table/tbody/tr/td/a' för 'Inera Core PractitionerRole' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitioner.html' vid 'div/div/table/tbody/tr/td/a' för 'Inera Core Practitioner' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-organization.html' vid 'div/div/table/tbody/tr/td/a' för 'Inera Core Organization' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html' vid 'div/div/table/tbody/tr/td/a' för 'Inera Core Patient' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-pdl-svod/inera-pdl-svod/output/StructureDefinition-inera-pdl-provenance.html' vid 'div/div/table/tbody/tr/td/a' för 'Inera PDL Provenance' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-care-manager.html' vid 'div/div/div/div/div/div/p/a' för 'Fast kontakt' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-managing-team.html' vid 'div/div/div/div/div/div/p/a' för 'Team' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html' vid 'div/div/div/div/div/div/p/a' för 'Inera Core PractitionerRole' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitioner.html' vid 'div/div/div/div/div/div/p/a' för 'Inera Core Practitioner' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-organization.html' vid 'div/div/div/div/div/div/p/a' för 'Inera Core Organization' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html' vid 'div/div/div/div/div/div/p/a' för 'Inera Core Patient' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.text.div: Hyperlänkschema 'file' i 'file:///home/runner/work/inera-pdl-svod/inera-pdl-svod/output/StructureDefinition-inera-pdl-provenance.html' vid 'div/div/div/div/div/div/p/a' för 'Inera PDL Provenance' är inte ett brett stött protokoll och bör kontrolleras
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: CapabilityStatement/Producent1177FastaKontakter: CapabilityStatement.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: Resource: The resource CapabilityStatement/Producent1177FastaKontakter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+ERROR: /home/runner/work/1177-on-fhir/1177-on-fhir/fsh-generated/resources/CapabilityStatement-Producent1177FastaKontakter: URL Mismatch https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/Producent1177FastaKontakter vs https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter
+
+
+== fsh-generated/resources/ImplementationGuide-inera.fhir.1177-on-fhir.json ==
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.jurisdiction[0]: Reference to deprecated ValueSet http://hl7.org/fhir/ValueSet/jurisdiction|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#SE for language(s) 'sv'. The display is 'Sweden' which is a valid display for the default language
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[6].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[7].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[8].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[9].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[10].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[11].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[12].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[13].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[14].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[15].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[16].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[17].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[18].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[19].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[20].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: ImplementationGuide/inera.fhir.1177-on-fhir: ImplementationGuide.definition.parameter[26].code: Referens till experimentell CodeSystem http://hl7.org/fhir/guide-parameter-code|5.0.0
+INFORMATION: Resource: The resource ImplementationGuide/inera.fhir.1177-on-fhir could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+

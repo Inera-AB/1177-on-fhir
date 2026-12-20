@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Mappning mot GetCareManagers - 1177-on-FHIR v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/inera.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/images/inera-thumbnail.png"/>
+<link rel="shortcut icon" href="assets/images/inera-thumbnail.png"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="inera-nav">
+  <a id="inera-logo" data-no-external="true" href="https://www.inera.se">
+    <img height="50" alt="Inera" src="assets/images/inera-logo-header.svg"/>
+  </a>
+</div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">1177-on-FHIR</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flagga" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R5/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul class="nav navbar-nav">
+  <li><a href="index.html">Hem</a></li>
+  <li><a href="introduction.html">Inledning</a></li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Funktionellt<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="profile-selection.html">Profiler som tjänsten stöder</a></li>
+      <li><a href="use-cases.html">Användningsfall</a></li>
+      <li><a href="roles-and-responsibilities.html">Roller och ansvar</a></li>
+      <li><a href="mapping-getcaremanagers.html">Mappning mot GetCareManagers</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Implementering<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="rest-interactions.html">REST-interaktioner och sökparametrar</a></li>
+      <li><a href="expected-responses.html">Förväntade svar</a></li>
+      <li><a href="capabilitystatement.html">CapabilityStatement</a></li>
+      <li><a href="error-handling.html">Felhantering</a></li>
+      <li><a href="security.html">Säkerhet, behörighet och spärr</a></li>
+      <li><a href="testing.html">Testning och validering</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Om<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="about.html">Styrning och förvaltning</a></li>
+      <li><a href="downloads.html">Nedladdningar</a></li>
+      <li><a href="version-history.html">Versionshistorik</a></li>
+    </ul>
+  </li>
+  <li><a href="artifacts.html">Artefakter</a></li>
+  <li><a href="https://fhir.inera.se/" target="_blank" rel="noopener">FHIR på Inera <span aria-hidden="true">&#8599;</span></a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Mappning mot GetCareManagers</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">1177-on-FHIR - Lokal utvecklingsbygge (v0.1.0) byggt av FHIR (HL7® FHIR® Standard) Build Tools. Se <a href='https://fhir.inera.se/ig/1177-on-fhir/history.html'>katalogen över publicerade versioner</a></p><!--EndReleaseHeader-->
+  <h2>Mappning mot GetCareManagers</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#läsanvisning" id="markdown-toc-läsanvisning">Läsanvisning</a></li>
+  <li><a href="#övergripande-skillnader" id="markdown-toc-övergripande-skillnader">Övergripande skillnader</a></li>
+  <li><a href="#begäran" id="markdown-toc-begäran">Begäran</a></li>
+  <li><a href="#svar--fast-kontakt" id="markdown-toc-svar--fast-kontakt">Svar – fast kontakt</a></li>
+  <li><a href="#svar--medarbetare" id="markdown-toc-svar--medarbetare">Svar – medarbetare</a></li>
+  <li><a href="#svar--organisation" id="markdown-toc-svar--organisation">Svar – organisation</a></li>
+  <li><a href="#svar--team" id="markdown-toc-svar--team">Svar – team</a></li>
+  <li><a href="#kontaktväg" id="markdown-toc-kontaktväg">Kontaktväg</a></li>
+  <li><a href="#tillgänglighet" id="markdown-toc-tillgänglighet">Tillgänglighet</a></li>
+  <li><a href="#header-och-spärrinformation" id="markdown-toc-header-och-spärrinformation">Header och spärrinformation</a></li>
+  <li><a href="#affärsregler" id="markdown-toc-affärsregler">Affärsregler</a></li>
+  <li><a href="#avgränsningar" id="markdown-toc-avgränsningar">Avgränsningar</a></li>
+</ul>
+
+</div>
+<p>Denna sida beskriver hur tjänstekontraktet <strong>GetCareManagers</strong> motsvaras av de FHIR-profiler i JoL-on-FHIR som 1177-on-FHIR stöder. Sidan är avsedd för producenter och konsumenter som i dag använder tjänstekontraktet och behöver förstå var samma information finns i FHIR.</p>
+
+<p>Mappningen utgår från tjänstekontraktet i den version som justerats efter avstämning med tjänstekontraktets förvaltning. Mappningen mot informationsmodellen beskrivs på sidan <a href="https://fhir.inera.se/ig/jol-on-fhir/mappings.html">Mappning mot informationsmodellen</a>.</p>
+
+<h3 id="läsanvisning">Läsanvisning</h3>
+
+<p>Varje tabell visar ett element i tjänstekontraktet, dess motsvarighet i FHIR och om motsvarigheten är fullständig.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Betydelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OK</td>
+      <td>Motsvarighet finns.</td>
+    </tr>
+    <tr>
+      <td>Avvikelse</td>
+      <td>Motsvarighet finns men avviker, till exempel i struktur eller kardinalitet.</td>
+    </tr>
+    <tr>
+      <td>Avgränsning</td>
+      <td>Hanteras inte i denna version. Se avsnittet Avgränsningar nedan.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Följesedeln beskrivs i <a href="https://fhir.inera.se/ig/inera-pdl-svod/provenance.html">Inera PDL och SVOD</a>.</p>
+
+<p>Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. <code class="language-plaintext highlighter-rouge">*</code> står för samtliga tre organisationselement (<code class="language-plaintext highlighter-rouge">managingCareGiver</code>, <code class="language-plaintext highlighter-rouge">managingCareUnit</code> och <code class="language-plaintext highlighter-rouge">careProvidingCareUnit</code>).</p>
+
+<h3 id="övergripande-skillnader">Övergripande skillnader</h3>
+
+<p><strong>En resurs per fast kontakt.</strong> Varje <code class="language-plaintext highlighter-rouge">careManager</code> i svaret motsvaras av en instans av profilen <a href="https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-care-manager.html">Fast kontakt</a>. Ett sökresultat (<code class="language-plaintext highlighter-rouge">Bundle</code>) innehåller därför en resurs per fast kontakt.</p>
+
+<p><strong>Fast kontakt och team skiljs åt med kategori.</strong> Båda profilerna bygger på <code class="language-plaintext highlighter-rouge">CareTeam</code>. <code class="language-plaintext highlighter-rouge">CareTeam.category</code> anger om resursen är en fast kontakt eller ett team. Kategorin saknar motsvarighet i tjänstekontraktet.</p>
+
+<p><strong>Personal och organisation är egna resurser.</strong> Information om medarbetare och organisation ligger i tjänstekontraktet direkt under <code class="language-plaintext highlighter-rouge">careManager</code>. I FHIR refererar Fast kontakt till en <code class="language-plaintext highlighter-rouge">PractitionerRole</code>, som i sin tur refererar till <code class="language-plaintext highlighter-rouge">Practitioner</code> (personen) och <code class="language-plaintext highlighter-rouge">Organization</code> (enheten).</p>
+
+<h3 id="begäran">Begäran</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">patientId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">subject:identifier</code> vid sökning på <code class="language-plaintext highlighter-rouge">CareTeam</code></td>
+      <td>OK</td>
+      <td>Personnumret som URI, se <a href="rest-interactions.html">REST-interaktioner</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">patientId.root</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Patient.identifier.system</code></td>
+      <td>OK</td>
+      <td>Personnummer, samordningsnummer eller nationellt reservnummer, med de <code class="language-plaintext highlighter-rouge">system</code> som anges i <a href="https://fhir.inera.se/ig/inera-core/basprofiler.html">Inera Core</a> (till exempel <code class="language-plaintext highlighter-rouge">http://electronichealth.se/identifier/personnummer</code> för tjänstekontraktets <code class="language-plaintext highlighter-rouge">1.2.752.129.2.1.3.1</code>).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">patientId.extension</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Patient.identifier.value</code></td>
+      <td>OK</td>
+      <td>12 tecken utan avskiljare.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careGiverId</code></td>
+      <td>0..1</td>
+      <td>Ingen standardparameter</td>
+      <td>Avgränsning</td>
+      <td>Sökparametrar beskrivs i en senare version.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careUnitId</code></td>
+      <td>0..1</td>
+      <td>Ingen standardparameter</td>
+      <td>Avgränsning</td>
+      <td>Som <code class="language-plaintext highlighter-rouge">careGiverId</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManagerType</code></td>
+      <td>0..1</td>
+      <td>Ingen standardparameter</td>
+      <td>Avgränsning</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam</code> saknar sökparameter för <code class="language-plaintext highlighter-rouge">participant.role</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careProcessId</code></td>
+      <td>0..1</td>
+      <td>Ingen motsvarighet</td>
+      <td>Avgränsning</td>
+      <td>Hälsoärende ingår inte i denna version.</td>
+    </tr>
+    <tr>
+      <td>–</td>
+      <td>–</td>
+      <td>Sökning på <code class="language-plaintext highlighter-rouge">category</code></td>
+      <td>OK</td>
+      <td>Behövs i FHIR för att skilja fasta kontakter från team. Saknas i tjänstekontraktet.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="svar--fast-kontakt">Svar – fast kontakt</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager</code></td>
+      <td>0..*</td>
+      <td>En instans av Fast kontakt</td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>En resurs per fast kontakt.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.code</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.role</code></td>
+      <td>1..1</td>
+      <td>OK</td>
+      <td>Kodverket Typ av fast kontakt. FHIR tillåter även typ i klartext när koden saknas.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.period</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.period</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.period.start</code></td>
+      <td>–</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.period.start</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Startdatum finns inte alltid i källsystemen.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.period.end</code></td>
+      <td>–</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.period.end</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.note</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Kommentar som får visas för invånaren.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.telecom</code></td>
+      <td>0..*</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Kontaktvägar. Se avsnittet Kontaktväg.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.careTeam</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.extension[contactViaTeam]</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Referens till ett <a href="https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-managing-team.html">Team</a> som den fasta kontakten nås via. Används när kontaktvägen inte kan anges direkt på den fasta kontakten.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="svar--medarbetare">Svar – medarbetare</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.practitioner</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.participant.member</code> → <code class="language-plaintext highlighter-rouge">PractitionerRole.practitioner</code></td>
+      <td>1..1</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">practitioner.id</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Practitioner.identifier</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>HSA-id i första hand, med <code class="language-plaintext highlighter-rouge">system</code> = <code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.29.4.19</code> enligt Inera Core (tjänstekontraktets <code class="language-plaintext highlighter-rouge">1.2.752.129.2.1.4.1</code>), annars personnummer. Producenten ansvarar för hantering av skyddade personuppgifter.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">practitioner.name</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Practitioner.name.text</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Sträng i tjänstekontraktet, <code class="language-plaintext highlighter-rouge">HumanName</code> i FHIR.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.qualification</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.code</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Befattning enligt KV Befattning (<code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.129.2.2.1.4</code>). Mappas till <code class="language-plaintext highlighter-rouge">PractitionerRole.code</code>, inte till <code class="language-plaintext highlighter-rouge">Practitioner.qualification</code>. Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="svar--organisation">Svar – organisation</h3>
+
+<p><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code> refererar till den mest specifika organisation som finns, i ordningen vårdutförande enhet, vård- eller omsorgsenhet och vård- eller omsorgsgivare. Överordnade organisationer nås via <code class="language-plaintext highlighter-rouge">Organization.partOf</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.careProvidingCareUnit</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Vårdutförande enhet.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.managingCareUnit</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">PractitionerRole.organization</code>, eller via <code class="language-plaintext highlighter-rouge">Organization.partOf</code></td>
+      <td>–</td>
+      <td>OK</td>
+      <td>Vård- eller omsorgsenhet. Refereras direkt när vårdutförande enhet saknas.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManager.managingCareGiver</code></td>
+      <td>1..1</td>
+      <td>Via <code class="language-plaintext highlighter-rouge">Organization.partOf</code></td>
+      <td>–</td>
+      <td>OK</td>
+      <td>Vård- eller omsorgsgivare. Refereras direkt när ingen underliggande enhet finns.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">*.hsaId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.identifier</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td><code class="language-plaintext highlighter-rouge">system</code> = <code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.29.4.19</code> enligt Inera Core. Tjänstekontraktet använder <code class="language-plaintext highlighter-rouge">root</code> = <code class="language-plaintext highlighter-rouge">1.2.752.129.2.1.4.1</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">*.name</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.name</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">*.telecom</code></td>
+      <td>0..*</td>
+      <td><code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Kontaktvägar. <code class="language-plaintext highlighter-rouge">ExtendedContactDetail</code> rymmer även adress, men adress saknar motsvarighet i tjänstekontraktet.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="svar--team">Svar – team</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.id</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.identifier</code></td>
+      <td>0..*</td>
+      <td>Avvikelse</td>
+      <td>Frivillig i profilen enligt designbeslut.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.name</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.name</code></td>
+      <td>0..1</td>
+      <td>Avvikelse</td>
+      <td>Frivillig i profilen enligt designbeslut.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.note</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.note</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Kommentar som får visas för invånaren.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careTeam.telecom</code></td>
+      <td>0..*</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td>Kontaktvägar.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="kontaktväg">Kontaktväg</h3>
+
+<p>Kontaktvägar (<code class="language-plaintext highlighter-rouge">telecom</code>) kan anges för den fasta kontakten, teamet och organisationerna. Tjänstekontraktet innehåller inte adress.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">telecom</code></td>
+      <td>0..*</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.telecom</code> eller <code class="language-plaintext highlighter-rouge">Organization.contact.telecom</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">telecom.system</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">ContactPoint.system</code></td>
+      <td>0..1</td>
+      <td>Avvikelse</td>
+      <td><code class="language-plaintext highlighter-rouge">CVType</code> i tjänstekontraktet, där <code class="language-plaintext highlighter-rouge">code</code> motsvarar <code class="language-plaintext highlighter-rouge">ContactPoint.system</code>. Samma värden: phone, fax, email, pager, url, sms, other. FHIR kräver <code class="language-plaintext highlighter-rouge">system</code> när <code class="language-plaintext highlighter-rouge">value</code> finns (invariant <code class="language-plaintext highlighter-rouge">cpt-2</code>), vilket tjänstekontraktet inte gör.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">telecom.value</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">ContactPoint.value</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">telecom.period</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">ContactPoint.extension[availability]</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Kontakttider uttrycks med extensionen <a href="https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a>. Se avsnittet Tillgänglighet.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="tillgänglighet">Tillgänglighet</h3>
+
+<p><code class="language-plaintext highlighter-rouge">HoursOfServiceType</code> (<code class="language-plaintext highlighter-rouge">telecom.period</code>) i tjänstekontraktet motsvaras av <code class="language-plaintext highlighter-rouge">Availability</code> i extensionen <a href="https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-contact-point-availability.html">Tillgänglighet för kontaktväg</a>. Tjänstekontraktet tillåter en <code class="language-plaintext highlighter-rouge">HoursOfServiceType</code> per kontaktväg, vilket motsvarar en <code class="language-plaintext highlighter-rouge">availableTime</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Kard. FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">telecom.period</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime</code></td>
+      <td>0..*</td>
+      <td>Avvikelse</td>
+      <td>FHIR tillåter flera <code class="language-plaintext highlighter-rouge">availableTime</code> per kontaktväg, till exempel ordinarie tider kombinerade med sommartider. Tjänstekontraktet kan bara uttrycka en.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">period.weekDay</code></td>
+      <td>0..7</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime.daysOfWeek</code></td>
+      <td>0..*</td>
+      <td>OK</td>
+      <td><code class="language-plaintext highlighter-rouge">Monday</code> → <code class="language-plaintext highlighter-rouge">mon</code>, <code class="language-plaintext highlighter-rouge">Tuesday</code> → <code class="language-plaintext highlighter-rouge">tue</code> osv. Saknas veckodag gäller tiderna alla dagar.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">period.time.start</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime.availableStartTime</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td><code class="language-plaintext highlighter-rouge">080000</code> → <code class="language-plaintext highlighter-rouge">08:00:00</code>. Saknas starttid gäller tillgängligheten från dagens början.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">period.time.end</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime.availableEndTime</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Saknas sluttid gäller tillgängligheten till dagens slut.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">period.datePeriod</code></td>
+      <td>0..1</td>
+      <td><code class="language-plaintext highlighter-rouge">availableTime.extension[period].valuePeriod</code></td>
+      <td>0..1</td>
+      <td>OK</td>
+      <td>Extensionen <a href="https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-available-time-period.html">Period för tillgänglig tid</a>. Datumprecision.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Tolkningsregler</strong></p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">availableTime.allDay</code> används inte. Hela dagen uttrycks genom att starttid och sluttid utelämnas.</li>
+  <li>Om kontaktvägen alltid är tillgänglig utelämnas extensionen.</li>
+  <li>Tider med angiven period har företräde framför tider utan period under den perioden.</li>
+  <li>Tider med angivna perioder får inte överlappa varandra.</li>
+</ul>
+
+<p>De två sista reglerna gäller bara när det finns flera <code class="language-plaintext highlighter-rouge">availableTime</code>, vilket inte kan uttryckas i tjänstekontraktet.</p>
+
+<p>Se exemplet <a href="https://fhir.inera.se/ig/jol-on-fhir/CareTeam-ExampleCareManagerAnnanFastKontakt.html">Fast kontakt med typ i klartext</a> för ordinarie tider kombinerade med sommartider.</p>
+
+<h3 id="header-och-spärrinformation">Header och spärrinformation</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>TK-element</th>
+      <th>Kard. TK</th>
+      <th>FHIR</th>
+      <th>Status</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careManagerHeader.sourceSystemId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.meta.source</code></td>
+      <td>OK</td>
+      <td>Källsystemets Endpoint i tjänstekatalogen.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessControlHeader.accountableHealthcareProviderId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Provenance.agent[informationsagare].onBehalfOf</code></td>
+      <td>OK</td>
+      <td>Uppgiftsägande vårdgivare, i följesedeln.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessControlHeader.accountableCareUnitId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Provenance.agent[informationsagare].who</code></td>
+      <td>OK</td>
+      <td>Vårdenhet där uppgiften dokumenterats, i följesedeln.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessControlHeader.patientId</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">CareTeam.subject</code></td>
+      <td>OK</td>
+      <td>Redundant med <code class="language-plaintext highlighter-rouge">subject</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessControlHeader.careProcessId</code></td>
+      <td>0..1</td>
+      <td>–</td>
+      <td>Avgränsning</td>
+      <td>Hälsoärende ingår inte i denna version.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">accessControlHeader.blockComparisonTime</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">Provenance.recorded</code></td>
+      <td>OK</td>
+      <td>Dokumentationstidpunkt, i följesedeln.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="affärsregler">Affärsregler</h3>
+
+<p>Regler som inte kan uttryckas i profilerna beskrivs i JoL-on-FHIR under <a href="https://fhir.inera.se/ig/jol-on-fhir/information-rules.html">Regler för informationen</a>. Följande motsvarar regler i tjänstekontraktet:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Regel i tjänstekontraktet</th>
+      <th>Hantering i FHIR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rule001</code>: högst en fast läkarkontakt per patient</td>
+      <td>Gäller över flera resurser och kan inte uttryckas som invariant i profilen. Producenten ansvarar för att regeln följs.</td>
+    </tr>
+    <tr>
+      <td>Kontaktväg bör förmedlas på minst en nivå</td>
+      <td>Gäller oförändrat. Kontaktvägen bör dessutom anges direkt på den fasta kontakten.</td>
+    </tr>
+    <tr>
+      <td>Sammanställt svar för sammanlänkade patientidentiteter</td>
+      <td>Gäller oförändrat.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="avgränsningar">Avgränsningar</h3>
+
+<p>Följande hanteras inte i denna version av IG:n:</p>
+
+<ul>
+  <li><strong>Sökparametrar.</strong> Sökning på patient, vårdgivare, vårdenhet och typ av fast kontakt beskrivs i en senare version, tillsammans med övriga interaktioner.</li>
+  <li><strong>Hälsoärende.</strong> Filtrering på och koppling till hälsoärende ingår inte.</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
+          Paket inera.fhir.1177-on-fhir#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
+          Genererad 
+  <span title="2026-12-20 10:16:00 +0000">
+    2026-12-20
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Länkar: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Innehållsförteckning</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-rapport</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

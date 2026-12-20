@@ -1,0 +1,149 @@
+# Mappning mot GetCareManagers - 1177-on-FHIR v0.1.0
+
+## Mappning mot GetCareManagers
+
+Denna sida beskriver hur tjänstekontraktet **GetCareManagers** motsvaras av de FHIR-profiler i JoL-on-FHIR som 1177-on-FHIR stöder. Sidan är avsedd för producenter och konsumenter som i dag använder tjänstekontraktet och behöver förstå var samma information finns i FHIR.
+
+Mappningen utgår från tjänstekontraktet i den version som justerats efter avstämning med tjänstekontraktets förvaltning. Mappningen mot informationsmodellen beskrivs på sidan [Mappning mot informationsmodellen](https://fhir.inera.se/ig/jol-on-fhir/mappings.html).
+
+### Läsanvisning
+
+Varje tabell visar ett element i tjänstekontraktet, dess motsvarighet i FHIR och om motsvarigheten är fullständig.
+
+| | |
+| :--- | :--- |
+| OK | Motsvarighet finns. |
+| Avvikelse | Motsvarighet finns men avviker, till exempel i struktur eller kardinalitet. |
+| Avgränsning | Hanteras inte i denna version. Se avsnittet Avgränsningar nedan. |
+
+Följesedeln beskrivs i [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/provenance.html).
+
+Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` står för samtliga tre organisationselement (`managingCareGiver`, `managingCareUnit` och `careProvidingCareUnit`).
+
+### Övergripande skillnader
+
+**En resurs per fast kontakt.** Varje `careManager` i svaret motsvaras av en instans av profilen [Fast kontakt](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-care-manager.html). Ett sökresultat (`Bundle`) innehåller därför en resurs per fast kontakt.
+
+**Fast kontakt och team skiljs åt med kategori.** Båda profilerna bygger på `CareTeam`. `CareTeam.category` anger om resursen är en fast kontakt eller ett team. Kategorin saknar motsvarighet i tjänstekontraktet.
+
+**Personal och organisation är egna resurser.** Information om medarbetare och organisation ligger i tjänstekontraktet direkt under `careManager`. I FHIR refererar Fast kontakt till en `PractitionerRole`, som i sin tur refererar till `Practitioner` (personen) och `Organization` (enheten).
+
+### Begäran
+
+| | | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| `patientId` | 1..1 | `subject:identifier`vid sökning på`CareTeam` | OK | Personnumret som URI, se[REST-interaktioner](rest-interactions.md). |
+| `patientId.root` | 1..1 | `Patient.identifier.system` | OK | Personnummer, samordningsnummer eller nationellt reservnummer, med de`system`som anges i[Inera Core](https://fhir.inera.se/ig/inera-core/basprofiler.html)(till exempel`http://electronichealth.se/identifier/personnummer`för tjänstekontraktets`1.2.752.129.2.1.3.1`). |
+| `patientId.extension` | 1..1 | `Patient.identifier.value` | OK | 12 tecken utan avskiljare. |
+| `careGiverId` | 0..1 | Ingen standardparameter | Avgränsning | Sökparametrar beskrivs i en senare version. |
+| `careUnitId` | 0..1 | Ingen standardparameter | Avgränsning | Som`careGiverId`. |
+| `careManagerType` | 0..1 | Ingen standardparameter | Avgränsning | `CareTeam`saknar sökparameter för`participant.role`. |
+| `careProcessId` | 0..1 | Ingen motsvarighet | Avgränsning | Hälsoärende ingår inte i denna version. |
+| – | – | Sökning på`category` | OK | Behövs i FHIR för att skilja fasta kontakter från team. Saknas i tjänstekontraktet. |
+
+### Svar – fast kontakt
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `careManager` | 0..* | En instans av Fast kontakt | 0..* | OK | En resurs per fast kontakt. |
+| `careManager.code` | 1..1 | `CareTeam.participant.role` | 1..1 | OK | Kodverket Typ av fast kontakt. FHIR tillåter även typ i klartext när koden saknas. |
+| `careManager.period` | 0..1 | `CareTeam.period` | 0..1 | OK |   |
+| `careManager.period.start` | – | `CareTeam.period.start` | 0..1 | OK | Startdatum finns inte alltid i källsystemen. |
+| `careManager.period.end` | – | `CareTeam.period.end` | 0..1 | OK |   |
+| `careManager.note` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
+| `careManager.telecom` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. Se avsnittet Kontaktväg. |
+| `careManager.careTeam` | 0..1 | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | OK | Referens till ett[Team](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-managing-team.html)som den fasta kontakten nås via. Används när kontaktvägen inte kan anges direkt på den fasta kontakten. |
+
+### Svar – medarbetare
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `careManager.practitioner` | 1..1 | `CareTeam.participant.member`→`PractitionerRole.practitioner` | 1..1 | OK |   |
+| `practitioner.id` | 1..1 | `Practitioner.identifier` | 0..* | OK | HSA-id i första hand, med`system`=`urn:oid:1.2.752.29.4.19`enligt Inera Core (tjänstekontraktets`1.2.752.129.2.1.4.1`), annars personnummer. Producenten ansvarar för hantering av skyddade personuppgifter. |
+| `practitioner.name` | 0..1 | `Practitioner.name.text` | 0..* | OK | Sträng i tjänstekontraktet,`HumanName`i FHIR. |
+| `careManager.qualification` | 0..1 | `PractitionerRole.code` | 0..* | OK | Befattning enligt KV Befattning (`urn:oid:1.2.752.129.2.2.1.4`). Mappas till`PractitionerRole.code`, inte till`Practitioner.qualification`. Befattningen har flyttats i tjänstekontraktet från medarbetaren till rollen, i linje med HSA. |
+
+### Svar – organisation
+
+`PractitionerRole.organization` refererar till den mest specifika organisation som finns, i ordningen vårdutförande enhet, vård- eller omsorgsenhet och vård- eller omsorgsgivare. Överordnade organisationer nås via `Organization.partOf`.
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `careManager.careProvidingCareUnit` | 0..1 | `PractitionerRole.organization` | 0..1 | OK | Vårdutförande enhet. |
+| `careManager.managingCareUnit` | 0..1 | `PractitionerRole.organization`, eller via`Organization.partOf` | – | OK | Vård- eller omsorgsenhet. Refereras direkt när vårdutförande enhet saknas. |
+| `careManager.managingCareGiver` | 1..1 | Via`Organization.partOf` | – | OK | Vård- eller omsorgsgivare. Refereras direkt när ingen underliggande enhet finns. |
+| `*.hsaId` | 1..1 | `Organization.identifier` | 0..* | OK | `system`=`urn:oid:1.2.752.29.4.19`enligt Inera Core. Tjänstekontraktet använder`root`=`1.2.752.129.2.1.4.1`. |
+| `*.name` | 0..1 | `Organization.name` | 0..1 | OK |   |
+| `*.telecom` | 0..* | `Organization.contact.telecom` | 0..* | OK | Kontaktvägar.`ExtendedContactDetail`rymmer även adress, men adress saknar motsvarighet i tjänstekontraktet. |
+
+### Svar – team
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `careTeam.id` | 1..1 | `CareTeam.identifier` | 0..* | Avvikelse | Frivillig i profilen enligt designbeslut. |
+| `careTeam.name` | 1..1 | `CareTeam.name` | 0..1 | Avvikelse | Frivillig i profilen enligt designbeslut. |
+| `careTeam.note` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
+| `careTeam.telecom` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. |
+
+### Kontaktväg
+
+Kontaktvägar (`telecom`) kan anges för den fasta kontakten, teamet och organisationerna. Tjänstekontraktet innehåller inte adress.
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `telecom` | 0..* | `CareTeam.telecom`eller`Organization.contact.telecom` | 0..* | OK |   |
+| `telecom.system` | 0..1 | `ContactPoint.system` | 0..1 | Avvikelse | `CVType`i tjänstekontraktet, där`code`motsvarar`ContactPoint.system`. Samma värden: phone, fax, email, pager, url, sms, other. FHIR kräver`system`när`value`finns (invariant`cpt-2`), vilket tjänstekontraktet inte gör. |
+| `telecom.value` | 1..1 | `ContactPoint.value` | 0..1 | OK |   |
+| `telecom.period` | 0..1 | `ContactPoint.extension[availability]` | 0..1 | OK | Kontakttider uttrycks med extensionen[Tillgänglighet för kontaktväg](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-contact-point-availability.html). Se avsnittet Tillgänglighet. |
+
+### Tillgänglighet
+
+`HoursOfServiceType` (`telecom.period`) i tjänstekontraktet motsvaras av `Availability` i extensionen [Tillgänglighet för kontaktväg](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-contact-point-availability.html). Tjänstekontraktet tillåter en `HoursOfServiceType` per kontaktväg, vilket motsvarar en `availableTime`.
+
+| | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `telecom.period` | 0..1 | `availableTime` | 0..* | Avvikelse | FHIR tillåter flera`availableTime`per kontaktväg, till exempel ordinarie tider kombinerade med sommartider. Tjänstekontraktet kan bara uttrycka en. |
+| `period.weekDay` | 0..7 | `availableTime.daysOfWeek` | 0..* | OK | `Monday`→`mon`,`Tuesday`→`tue`osv. Saknas veckodag gäller tiderna alla dagar. |
+| `period.time.start` | 0..1 | `availableTime.availableStartTime` | 0..1 | OK | `080000`→`08:00:00`. Saknas starttid gäller tillgängligheten från dagens början. |
+| `period.time.end` | 0..1 | `availableTime.availableEndTime` | 0..1 | OK | Saknas sluttid gäller tillgängligheten till dagens slut. |
+| `period.datePeriod` | 0..1 | `availableTime.extension[period].valuePeriod` | 0..1 | OK | Extensionen[Period för tillgänglig tid](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-available-time-period.html). Datumprecision. |
+
+**Tolkningsregler**
+
+* `availableTime.allDay` används inte. Hela dagen uttrycks genom att starttid och sluttid utelämnas.
+* Om kontaktvägen alltid är tillgänglig utelämnas extensionen.
+* Tider med angiven period har företräde framför tider utan period under den perioden.
+* Tider med angivna perioder får inte överlappa varandra.
+
+De två sista reglerna gäller bara när det finns flera `availableTime`, vilket inte kan uttryckas i tjänstekontraktet.
+
+Se exemplet [Fast kontakt med typ i klartext](https://fhir.inera.se/ig/jol-on-fhir/CareTeam-ExampleCareManagerAnnanFastKontakt.html) för ordinarie tider kombinerade med sommartider.
+
+### Header och spärrinformation
+
+| | | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| `careManagerHeader.sourceSystemId` | 1..1 | `CareTeam.meta.source` | OK | Källsystemets Endpoint i tjänstekatalogen. |
+| `accessControlHeader.accountableHealthcareProviderId` | 1..1 | `Provenance.agent[informationsagare].onBehalfOf` | OK | Uppgiftsägande vårdgivare, i följesedeln. |
+| `accessControlHeader.accountableCareUnitId` | 1..1 | `Provenance.agent[informationsagare].who` | OK | Vårdenhet där uppgiften dokumenterats, i följesedeln. |
+| `accessControlHeader.patientId` | 1..1 | `CareTeam.subject` | OK | Redundant med`subject`. |
+| `accessControlHeader.careProcessId` | 0..1 | – | Avgränsning | Hälsoärende ingår inte i denna version. |
+| `accessControlHeader.blockComparisonTime` | 1..1 | `Provenance.recorded` | OK | Dokumentationstidpunkt, i följesedeln. |
+
+### Affärsregler
+
+Regler som inte kan uttryckas i profilerna beskrivs i JoL-on-FHIR under [Regler för informationen](https://fhir.inera.se/ig/jol-on-fhir/information-rules.html). Följande motsvarar regler i tjänstekontraktet:
+
+| | |
+| :--- | :--- |
+| `rule001`: högst en fast läkarkontakt per patient | Gäller över flera resurser och kan inte uttryckas som invariant i profilen. Producenten ansvarar för att regeln följs. |
+| Kontaktväg bör förmedlas på minst en nivå | Gäller oförändrat. Kontaktvägen bör dessutom anges direkt på den fasta kontakten. |
+| Sammanställt svar för sammanlänkade patientidentiteter | Gäller oförändrat. |
+
+### Avgränsningar
+
+Följande hanteras inte i denna version av IG:n:
+
+* **Sökparametrar.** Sökning på patient, vårdgivare, vårdenhet och typ av fast kontakt beskrivs i en senare version, tillsammans med övriga interaktioner.
+* **Hälsoärende.** Filtrering på och koppling till hälsoärende ingår inte.
+

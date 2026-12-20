@@ -1,0 +1,14 @@
+[{
+  "id" : "Producent1177FastaKontakter",
+  "type" : "CapabilityStatement",
+  "url" : "https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter",
+  "version" : "0.1.0",
+  "name" : "Producent1177FastaKontakter"
+},
+{
+  "id" : "inera.fhir.1177-on-fhir",
+  "type" : "ImplementationGuide",
+  "url" : "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir",
+  "version" : "0.1.0",
+  "name" : "OneOneSevenSevenOnFhir"
+}]

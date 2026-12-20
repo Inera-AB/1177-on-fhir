@@ -1,0 +1,256 @@
+{
+  "date" : "Sun, 20 Dec, 2026 10:16:19 +0000",
+  "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
+  "files" : [{
+    "name" : "/fsh-generated/resources/ImplementationGuide-inera.fhir.1177-on-fhir.json",
+    "size" : 5947,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 63,
+      "length" : 12
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 63,
+      "length" : 14
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 63,
+      "length" : 78
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 8117
+    },
+    {
+      "activity" : "generate1",
+      "start" : 72,
+      "length" : 104
+    },
+    {
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 81
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 82,
+      "length" : 4
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 83,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CapabilityStatement-Producent1177FastaKontakter.json",
+    "size" : 3513,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 63,
+      "length" : 4
+    },
+    {
+      "activity" : "load",
+      "start" : 63,
+      "length" : 11
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 64,
+      "length" : 34
+    },
+    {
+      "activity" : "validate",
+      "start" : 64,
+      "length" : 370
+    },
+    {
+      "activity" : "generate1",
+      "start" : 72,
+      "length" : 28
+    },
+    {
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 49
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 82,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/includes/menu.xml",
+    "size" : 1770,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 83
+  },
+  {
+    "name" : "/input/pagecontent/use-cases.md",
+    "size" : 3279,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 3
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/security.md",
+    "size" : 2838,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/downloads.md",
+    "size" : 273
+  },
+  {
+    "name" : "/input/pagecontent/expected-responses.md",
+    "size" : 704,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/testing.md",
+    "size" : 343
+  },
+  {
+    "name" : "/input/pagecontent/introduction.md",
+    "size" : 1681,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/roles-and-responsibilities.md",
+    "size" : 2842,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/profile-selection.md",
+    "size" : 1915,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/index.md",
+    "size" : 1635,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/rest-interactions.md",
+    "size" : 1763,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/mapping-getcaremanagers.md",
+    "size" : 12135,
+    "processes" : [{
+      "activity" : "scan",
+      "start" : 63,
+      "length" : 1
+    },
+    {
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 5
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/capabilitystatement.md",
+    "size" : 449,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/about.md",
+    "size" : 720,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/error-handling.md",
+    "size" : 306
+  },
+  {
+    "name" : "/input/pagecontent/version-history.md",
+    "size" : 555
+  },
+  {
+    "name" : "/template/config",
+    "size" : 0,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/template/config/_config.yml",
+    "size" : 140
+  },
+  {
+    "name" : "/temp/pages/_includes/artifacts.xml",
+    "size" : 216
+  },
+  {
+    "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
+    "size" : 4272,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 74,
+      "length" : 1
+    }]
+  }]
+}

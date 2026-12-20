@@ -1,0 +1,127 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/Producent1177FastaKontakter> a fhir:CapabilityStatement ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "Producent1177FastaKontakter"] ; # 
+  fhir:language [ fhir:v "sv"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "extensions" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: CapabilityStatement Producent1177FastaKontakter</b></p><a name=\"Producent1177FastaKontakter\"> </a><a name=\"hcProducent1177FastaKontakter\"> </a><h2 id=\"title\">Producent av fasta kontakter för 1177</h2><ul><li>Implementationsguidens version: 0.1.0 </li><li>FHIR-version: 5.0.0 </li><li>Format som stöds: <code>json</code></li><li>Publicerad: 2026-12-20 </li><li>Publicerad av: Inera AB </li></ul><blockquote class=\"impl-note\"><p><strong>Notera till implementörer: FHIR-förmågor</strong></p><p>Vilken FHIR-förmåga som helst kan vara 'tillåten' av systemet om den inte uttryckligen är markerad som 'SHALL NOT'. Några objekt är markerade som MAY i implementationsguiden för att belysa deras potentiella relevans för användningsfallet.</p></blockquote><h2 id=\"rest\">FHIR RESTful-förmågor</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"mode1\" class=\"panel-title\">Mode: <code>server</code></h3></div><div class=\"panel-body\"><div><p>Producenten tillhandahåller fasta kontakter och team enligt JoL-on-FHIR, och de resurser i Inera Core som de refererar till.</p>\n</div></div></div><h3 id=\"resourcesCap1\">Förmågor per resurs/profil</h3><h4 id=\"resourcesSummary1\">Sammanfattning</h4><p>Sammanfattningstabellen listar resurserna som ingår i denna konfiguration, och för varje resurs listar den:</p><ul><li>De relevanta profilerna (om några)</li><li>Interaktionerna som stöds av varje resurs (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>yp är endast närvarande om minst en av resurserna har stöd för dem.</li><li><span>De obligatoriska, rekommenderade och vissa valfria sökparametrarna (om några). </span></li><li>De länkade resurserna aktiverade för <code>_include</code></li><li>De övriga resurserna aktiverade för <code>_revinclude</code></li><li>Operationerna på resursen (om några)</li></ul><div class=\"table-responsive\"><table class=\"table table-condensed table-hover\"><thead><tr><th><b>Resurstyp</b></th><th><b>Profil</b></th><th class=\"text-center\"><b title=\"GET en resurs (läs-interaktion)\">R</b></th><th class=\"text-center\"><b title=\"GET alla resurser av typen (sök-interaktion)\">S</b></th><th class=\"text-center\"><b title=\"PUT en ny resursversion (uppdatera-interaktion)\">U</b></th><th class=\"text-center\"><b title=\"POST en ny resurs (skapa-interaktion)\">C</b></th><th><b title=\"Obligatoriska och rekommenderade sökparametrar\">Sökningar</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Operationer</b></th></tr></thead><tbody><tr><td><a href=\"#CareTeam1-1\">CareTeam</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-care-manager.html\">Fast kontakt</a><br/>  <a href=\"file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-managing-team.html\">Team</a></td><td class=\"text-center\">y</td><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td>subject, category</td><td><code>CareTeam:participant</code></td><td><code>Provenance:target</code></td><td/></tr><tr><td><a href=\"#PractitionerRole1-2\">PractitionerRole</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html\">Inera Core PractitionerRole</a></td><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#Practitioner1-3\">Practitioner</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitioner.html\">Inera Core Practitioner</a></td><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#Organization1-4\">Organization</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-organization.html\">Inera Core Organization</a></td><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#Patient1-5\">Patient</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html\">Inera Core Patient</a></td><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#Provenance1-6\">Provenance</a></td><td>Profiler som stöds<br/>  <a href=\"file:///home/runner/work/inera-pdl-svod/inera-pdl-svod/output/StructureDefinition-inera-pdl-provenance.html\">Inera PDL Provenance</a></td><td class=\"text-center\"/><td class=\"text-center\">y</td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"CareTeam1-1\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>CareTeam</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/careteam.html\">CareTeam</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>search-type</code>, <code>read</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-care-manager.html\">Fast kontakt</a><br/><a href=\"file:///home/runner/work/jol-on-fhir/jol-on-fhir/output/StructureDefinition-inera-managing-team.html\">Team</a></p></div></div><p/><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Sökparametrar</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Konformans</th><th>Parameter</th><th>Typ</th><th>Dokumentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/careteam.html#search\">subject</a></td><td><code>reference</code></td><td><div><p>Med modifieraren :identifier och invånarens personnummer som URI, till exempel subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212.</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/careteam.html#search\">category</a></td><td><code>token</code></td><td><div/></td></tr></tbody></table></div><div class=\"col-lg-5\"> </div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"PractitionerRole1-2\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>PractitionerRole</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/practitionerrole.html\">PractitionerRole</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>read</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitionerrole.html\">Inera Core PractitionerRole</a></p></div></div><p/></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Practitioner1-3\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>Practitioner</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/practitioner.html\">Practitioner</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>read</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-practitioner.html\">Inera Core Practitioner</a></p></div></div><p/></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Organization1-4\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>Organization</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/organization.html\">Organization</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>read</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-organization.html\">Inera Core Organization</a></p></div></div><p/></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Patient1-5\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>Patient</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/patient.html\">Patient</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>read</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/inera-core/inera-core/output/StructureDefinition-inera-core-patient.html\">Inera Core Patient</a></p></div></div><p/></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Provenance1-6\" class=\"panel-title\"><span style=\"float: right;\">Resurskonformans: unspecified </span>Provenance</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-4\"><span class=\"lead\">FHIR-kärnresurs</span><br/><a href=\"http://hl7.org/fhir/provenance.html\">Provenance</a></div><div class=\"col-lg-4\"><span class=\"lead\">Referenspolicy</span><br/></div><div class=\"col-lg-4\"><span class=\"lead\">Interaktionssammanfattning</span><br/><ul><li>Stöder <code>search-type</code>.</li></ul></div></div><p/><div class=\"row\"><div class=\"col-6\"><span class=\"lead\">Profiler som stöds</span><p><a href=\"file:///home/runner/work/inera-pdl-svod/inera-pdl-svod/output/StructureDefinition-inera-pdl-provenance.html\">Inera PDL Provenance</a></p></div></div><p/></div></div></div></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [ fhir:v "https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/producent-fasta-kontakter"^^xsd:anyURI] ; # 
+  fhir:version [ fhir:v "0.1.0"] ; # 
+  fhir:name [ fhir:v "Producent1177FastaKontakter"] ; # 
+  fhir:title [ fhir:v "Producent av fasta kontakter för 1177"] ; # 
+  fhir:status [ fhir:v "draft"] ; # 
+  fhir:experimental [ fhir:v true] ; # 
+  fhir:date [ fhir:v "2026-12-20"^^xsd:date] ; # 
+  fhir:publisher [ fhir:v "Inera AB"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "Inera AB" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.inera.se" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Förmåga som en producent av fasta kontakter SKA ha för att anslutas till 1177. Utkast: sökparametrarna är vägledande tills lösningsarkitekturen är fastställd."] ; # 
+  fhir:jurisdiction ( [
+     fhir:coding ( [
+       fhir:system [ fhir:v "urn:iso:std:iso:3166"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "SE" ] ;
+       fhir:display [ fhir:v "Sweden" ]
+     ] )
+  ] ) ; # 
+  fhir:kind [ fhir:v "requirements"] ; # 
+  fhir:fhirVersion [ fhir:v "5.0.0"] ; # 
+  fhir:format ( [ fhir:v "json"] ) ; # 
+  fhir:rest ( [
+     fhir:mode [ fhir:v "server" ] ;
+     fhir:documentation [ fhir:v "Producenten tillhandahåller fasta kontakter och team enligt JoL-on-FHIR, och de resurser i Inera Core som de refererar till." ] ;
+     fhir:resource ( [
+       fhir:type [ fhir:v "CareTeam" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-care-manager"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-care-manager>
+       ] [
+         fhir:v "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-managing-team"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-managing-team>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "search-type" ]
+       ] [
+         fhir:code [ fhir:v "read" ]
+       ] ) ;
+       fhir:searchInclude ( [ fhir:v "CareTeam:participant" ] ) ;
+       fhir:searchRevInclude ( [ fhir:v "Provenance:target" ] ) ;
+       fhir:searchParam ( [
+         fhir:name [ fhir:v "subject" ] ;
+         fhir:definition [
+           fhir:v "http://hl7.org/fhir/SearchParameter/CareTeam-subject"^^xsd:anyURI ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/CareTeam-subject>
+         ] ;
+         fhir:type [ fhir:v "reference" ] ;
+         fhir:documentation [ fhir:v "Med modifieraren :identifier och invånarens personnummer som URI, till exempel subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212." ]
+       ] [
+         fhir:name [ fhir:v "category" ] ;
+         fhir:definition [
+           fhir:v "http://hl7.org/fhir/SearchParameter/CareTeam-category"^^xsd:anyURI ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/CareTeam-category>
+         ] ;
+         fhir:type [ fhir:v "token" ]
+       ] )
+     ] [
+       fhir:type [ fhir:v "PractitionerRole" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-practitionerrole"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-practitionerrole>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "read" ]
+       ] )
+     ] [
+       fhir:type [ fhir:v "Practitioner" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-practitioner"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-practitioner>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "read" ]
+       ] )
+     ] [
+       fhir:type [ fhir:v "Organization" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-organization"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-organization>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "read" ]
+       ] )
+     ] [
+       fhir:type [ fhir:v "Patient" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-patient"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-patient>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "read" ]
+       ] )
+     ] [
+       fhir:type [ fhir:v "Provenance" ] ;
+       fhir:supportedProfile ( [
+         fhir:v "https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition/inera-pdl-provenance"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition/inera-pdl-provenance>
+       ] ) ;
+       fhir:interaction ( [
+         fhir:code [ fhir:v "search-type" ]
+       ] )
+     ] )
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

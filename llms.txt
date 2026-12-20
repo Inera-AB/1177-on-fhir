@@ -1,0 +1,30 @@
+# inera.fhir.1177-on-fhir#0.1.0: 1177-on-FHIR(sv)
+
+## Pages
+
+* [Hem](sv/index.md)
+* [Nedladdningar](sv/downloads.md)
+* [Förväntade svar](sv/expected-responses.md)
+* [Mappning mot GetCareManagers](sv/mapping-getcaremanagers.md)
+* [Om](sv/about.md)
+* [Användningsfall](sv/use-cases.md)
+* [Felhantering](sv/error-handling.md)
+* [Versionshistorik](sv/version-history.md)
+* [Inledning](sv/introduction.md)
+* [Roller och ansvar](sv/roles-and-responsibilities.md)
+* [CapabilityStatement](sv/capabilitystatement.md)
+* [REST-interaktioner och sökparametrar](sv/rest-interactions.md)
+* [Profiler som tjänsten stöder](sv/profile-selection.md)
+* [Testning och validering](sv/testing.md)
+* [Säkerhet, behörighet och spärr](sv/security.md)
+* [Sammanfattning av artefakter](sv/artifacts.md)
+
+## Resources
+
+### CapabilityStatements
+
+* [Producent av fasta kontakter för 1177](sv/CapabilityStatement-Producent1177FastaKontakter.md)
+
+### ImplementationGuides
+
+* [1177-on-FHIR](sv/ImplementationGuide-inera.fhir.1177-on-fhir.md)
