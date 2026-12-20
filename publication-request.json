@@ -1,0 +1,14 @@
+{
+  "mode" : "milestone",
+  "status" : "trial-use",
+  "sequence" : "STU 1",
+  "desc" : "Första version med Fasta kontakter, flyttad från CareTeam-IG:n.",
+  "first" : true,
+  "title" : "1177-on-FHIR",
+  "category" : "Patient Access",
+  "introduction" : "Tjänste-IG för 1177.",
+  "ci-build" : "https://inera-ab.github.io/1177-on-fhir",
+  "registry-description" : "Tjänste-IG för 1177: profilurval, mappning mot tjänstekontrakt och tillämpning av regelverk.",
+  "registry-country" : "se",
+  "registry-authority" : "Inera"
+}
