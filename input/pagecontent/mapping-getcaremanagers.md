@@ -28,7 +28,7 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 
 | TK-element | Kard. TK | FHIR | Status | Kommentar |
 |---|---|---|---|---|
-| `patientId` | 1..1 | Sökning på `CareTeam` med `subject` | Avgränsning | Sökparametrar beskrivs i en senare version. Kräver kedjad sökning (`subject:Patient.identifier`) eller uppslag av Patient följt av sökning med `subject=Patient/{id}`. |
+| `patientId` | 1..1 | `subject:identifier` vid sökning på `CareTeam` | OK | Personnumret som URI, se [REST-interaktioner](rest-interactions.html). |
 | `patientId.root` | 1..1 | `Patient.identifier.system` | OK | Personnummer, samordningsnummer eller nationellt reservnummer, med de `system` som anges i [Inera Core](https://fhir.inera.se/ig/inera-core/basprofiler.html) (till exempel `http://electronichealth.se/identifier/personnummer` för tjänstekontraktets `1.2.752.129.2.1.3.1`). |
 | `patientId.extension` | 1..1 | `Patient.identifier.value` | OK | 12 tecken utan avskiljare. |
 | `careGiverId` | 0..1 | Ingen standardparameter | Avgränsning | Sökparametrar beskrivs i en senare version. |
