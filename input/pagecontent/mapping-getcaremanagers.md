@@ -18,7 +18,7 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 
 ### Övergripande skillnader
 
-**En resurs per fast kontakt.** Varje `careManager` i svaret motsvaras av en instans av profilen [Fast kontakt](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-riv-care-manager-careteam.html). Ett sökresultat (`Bundle`) innehåller därför en resurs per fast kontakt.
+**En resurs per fast kontakt.** Varje `careManager` i svaret motsvaras av en instans av profilen [Fast kontakt](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-care-manager.html). Ett sökresultat (`Bundle`) innehåller därför en resurs per fast kontakt.
 
 **Fast kontakt och team skiljs åt med kategori.** Båda profilerna bygger på `CareTeam`. `CareTeam.category` anger om resursen är en fast kontakt eller ett team. Kategorin saknar motsvarighet i tjänstekontraktet.
 
@@ -48,7 +48,7 @@ Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` 
 | `careManager.period.end` | – | `CareTeam.period.end` | 0..1 | OK | |
 | `careManager.note` | 0..1 | `CareTeam.note` | 0..* | OK | Kommentar som får visas för invånaren. |
 | `careManager.telecom` | 0..* | `CareTeam.telecom` | 0..* | OK | Kontaktvägar. Se avsnittet Kontaktväg. |
-| `careManager.careTeam` | 0..1 | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | OK | Referens till ett [Team](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-riv-managing-team-careteam.html) som den fasta kontakten nås via. Används när kontaktvägen inte kan anges direkt på den fasta kontakten. |
+| `careManager.careTeam` | 0..1 | `CareTeam.participant.extension[contactViaTeam]` | 0..1 | OK | Referens till ett [Team](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-managing-team.html) som den fasta kontakten nås via. Används när kontaktvägen inte kan anges direkt på den fasta kontakten. |
 
 ### Svar – medarbetare
 

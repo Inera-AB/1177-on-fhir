@@ -14,7 +14,7 @@ Gemensamma komponenter, som federation och tokentjänst, spärr- och samtyckesko
 
 | Informationsmängd | Profiler (JoL-on-FHIR) | Ersätter tjänstekontrakt | Status |
 |---|---|---|---|
-| Fasta kontakter | [Fast kontakt](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-riv-care-manager-careteam.html), [Team](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-riv-managing-team-careteam.html) | GetCareManagers | Utkast |
+| Fasta kontakter | [Fast kontakt](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-care-manager.html), [Team](https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition-inera-managing-team.html) | GetCareManagers | Utkast |
 
 ---
 

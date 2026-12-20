@@ -16,8 +16,8 @@ Usage: #definition
 * rest[0].mode = #server
 * rest[0].documentation = "Producenten tillhandahåller fasta kontakter och team enligt JoL-on-FHIR, och de resurser i Inera Core som de refererar till."
 * rest[0].resource[0].type = #CareTeam
-* rest[0].resource[0].supportedProfile[0] = "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/riv-care-manager-careteam"
-* rest[0].resource[0].supportedProfile[1] = "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/riv-managing-team-careteam"
+* rest[0].resource[0].supportedProfile[0] = "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-care-manager"
+* rest[0].resource[0].supportedProfile[1] = "https://fhir.inera.se/ig/jol-on-fhir/StructureDefinition/inera-managing-team"
 * rest[0].resource[0].interaction[0].code = #search-type
 * rest[0].resource[0].interaction[1].code = #read
 * rest[0].resource[0].searchInclude[0] = "CareTeam:participant"
