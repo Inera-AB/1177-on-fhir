@@ -33,3 +33,4 @@ För läsanvisning och avgränsningar, se [Inledning](introduction.html).
 - HL7 FHIR R5 (5.0.0)
 - [Inera Core](https://fhir.inera.se/ig/inera-core) (`inera.fhir.inera-core`)
 - [JoL-on-FHIR](https://fhir.inera.se/ig/jol-on-fhir) (`inera.fhir.jol-on-fhir`)
+- [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod) (`inera.fhir.inera-pdl-svod`)

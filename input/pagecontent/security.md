@@ -1,4 +1,13 @@
-Federation och tokentjänst, spärr- och samtyckeskontroll samt gemensam logg beskrivs en gång för alla Ineras tjänster på [FHIR på Inera](https://fhir.inera.se/). Provenance, meta och logg beskrivs i den gemensamma IG:n för PDL och SVOD. Den här sidan anger hur 1177 tillämpar dem.
+Federation och tokentjänst, spärr- och samtyckeskontroll samt gemensam logg beskrivs en gång för alla Ineras tjänster på [FHIR på Inera](https://fhir.inera.se/). Provenance, meta och logg beskrivs i [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod). Den här sidan anger hur 1177 tillämpar dem.
+
+### Tillämpning av regelverksskiktet
+
+| Fråga | 1177 |
+|---|---|
+| Vilka uppgifter kräver ägarskap? | Varje fast kontakt SKA ha en [Inera PDL Provenance](https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition-inera-pdl-provenance.html). |
+| Hur förmedlas Provenance? | Producenten SKA stödja `_revinclude=Provenance:target` vid sökning på `CareTeam`. |
+| Visning för invånaren | 1177 SKA inte visa fasta kontakter som är märkta `ej-for-invanare` i `meta.security`. |
+| Logg | Inte fastställt i denna version. |
 
 ### Aktörer och behörigheter
 
@@ -12,7 +21,7 @@ Om spärr- och samtyckesfiltrering görs hos konsument, producent eller i plattf
 
 ### Header- och spärrinformation
 
-Tjänstekontraktet GetCareManagers förmedlar information för åtkomstkontroll i en header till varje fast kontakt. Hur motsvarande information uttrycks i FHIR beskrivs gemensamt i regelverksskiktet (IG för PDL och SVOD) och på [FHIR på Inera](https://fhir.inera.se/).
+Tjänstekontraktet GetCareManagers förmedlar information för åtkomstkontroll i en header till varje fast kontakt. Motsvarigheten i FHIR beskrivs i [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/rivta-mappning.html).
 
 | Element i tjänstekontraktet | Innehåll |
 |---|---|

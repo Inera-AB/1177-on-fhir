@@ -21,6 +21,7 @@ Usage: #definition
 * rest[0].resource[0].interaction[0].code = #search-type
 * rest[0].resource[0].interaction[1].code = #read
 * rest[0].resource[0].searchInclude[0] = "CareTeam:participant"
+* rest[0].resource[0].searchRevInclude[0] = "Provenance:target"
 * rest[0].resource[0].searchParam[0].name = "subject"
 * rest[0].resource[0].searchParam[0].definition = "http://hl7.org/fhir/SearchParameter/CareTeam-subject"
 * rest[0].resource[0].searchParam[0].type = #reference
@@ -39,3 +40,6 @@ Usage: #definition
 * rest[0].resource[4].type = #Patient
 * rest[0].resource[4].supportedProfile[0] = "https://fhir.inera.se/ig/inera-core/StructureDefinition/inera-core-patient"
 * rest[0].resource[4].interaction[0].code = #read
+* rest[0].resource[5].type = #Provenance
+* rest[0].resource[5].supportedProfile[0] = "https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition/inera-pdl-provenance"
+* rest[0].resource[5].interaction[0].code = #search-type
