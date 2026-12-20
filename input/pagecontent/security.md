@@ -6,8 +6,10 @@ Federation och tokentjänst, spärr- och samtyckeskontroll samt gemensam logg be
 |---|---|
 | Vilka uppgifter kräver ägarskap? | Varje fast kontakt SKA ha en [Inera PDL Provenance](https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition-inera-pdl-provenance.html). |
 | Hur förmedlas Provenance? | Producenten SKA stödja `_revinclude=Provenance:target` vid sökning på `CareTeam`. |
-| Visning för invånaren | 1177 SKA inte visa fasta kontakter som är märkta `ej-for-invanare` i `meta.security`. |
-| Logg | Inte fastställt i denna version. |
+| Källsystem | Varje fast kontakt SKA ha `meta.source` med källsystemets Endpoint i tjänstekatalogen. |
+| Visning för invånaren | 1177 SKA inte visa fasta kontakter som är märkta `NOPAT` i `meta.security`. |
+| Spärrkontroll, syfte och logg | Görs av producenten, som lämnar ut uppgifterna. Syftet hämtas från åtkomsttoken. Se [Logg](https://fhir.inera.se/ig/inera-pdl-svod/logg.html). |
+| Aggregering | Görs i infrastrukturen, baserat på ett index. |
 
 ### Aktörer och behörigheter
 
@@ -15,7 +17,7 @@ Vilka scopes och intyg tjänsten kräver är inte fastställt i denna version.
 
 ### Var filtreringen sker
 
-Om spärr- och samtyckesfiltrering görs hos konsument, producent eller i plattformen är inte fastställt i denna version.
+Spärr- och samtyckesfiltreringen görs av producenten, som lämnar ut uppgifterna.
 
 ---
 

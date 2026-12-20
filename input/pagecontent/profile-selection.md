@@ -18,4 +18,4 @@
 | [Inera PDL Provenance](https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition-inera-pdl-provenance.html) | Inera PDL och SVOD | Ägarskap för varje fast kontakt. SKA stödjas. |
 | [Inera PDL AuditEvent](https://fhir.inera.se/ig/inera-pdl-svod/StructureDefinition-inera-pdl-auditevent.html) | Inera PDL och SVOD | Logg över åtkomst. |
 
-Visning för invånaren uttrycks med `meta.security` enligt [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/meta.html). Hur 1177 tillämpar regelverksskiktet beskrivs på sidan [Säkerhet, behörighet och spärr](security.html).
+Källsystem (`meta.source`) och visning för invånaren (`meta.security`, `NOPAT`) uttrycks enligt [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/meta.html). Hur 1177 tillämpar regelverksskiktet beskrivs på sidan [Säkerhet, behörighet och spärr](security.html).

@@ -12,6 +12,8 @@ Varje tabell visar ett element i tjänstekontraktet, dess motsvarighet i FHIR oc
 | Avvikelse | Motsvarighet finns men avviker, till exempel i struktur eller kardinalitet. |
 | Avgränsning | Hanteras inte i denna version. Se avsnittet Avgränsningar nedan. |
 
+Följesedeln beskrivs i [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/provenance.html).
+
 Sökvägar i tjänstekontraktet anges relativt svarets eller begärans rot. `*` står för samtliga tre organisationselement (`managingCareGiver`, `managingCareUnit` och `careProvidingCareUnit`).
 
 ### Övergripande skillnader
@@ -117,12 +119,12 @@ Se exemplet [Fast kontakt med typ i klartext](https://fhir.inera.se/ig/jol-on-fh
 
 | TK-element | Kard. TK | FHIR | Status | Kommentar |
 |---|---|---|---|---|
-| `careManagerHeader.sourceSystemId` | 1..1 | `CareTeam.meta.source` | Avgränsning | |
-| `accessControlHeader.accountableHealthcareProviderId` | 1..1 | – | Avgränsning | Personuppgiftsansvarig vårdgivare. |
-| `accessControlHeader.accountableCareUnitId` | 1..1 | – | Avgränsning | Personuppgiftsansvarig vårdenhet. |
+| `careManagerHeader.sourceSystemId` | 1..1 | `CareTeam.meta.source` | OK | Källsystemets Endpoint i tjänstekatalogen. |
+| `accessControlHeader.accountableHealthcareProviderId` | 1..1 | `Provenance.agent[informationsagare].onBehalfOf` | OK | Uppgiftsägande vårdgivare, i följesedeln. |
+| `accessControlHeader.accountableCareUnitId` | 1..1 | `Provenance.agent[informationsagare].who` | OK | Vårdenhet där uppgiften dokumenterats, i följesedeln. |
 | `accessControlHeader.patientId` | 1..1 | `CareTeam.subject` | OK | Redundant med `subject`. |
 | `accessControlHeader.careProcessId` | 0..1 | – | Avgränsning | Hälsoärende ingår inte i denna version. |
-| `accessControlHeader.blockComparisonTime` | 1..1 | – | Avgränsning | Dokumentationstidpunkt för spärrkontroll. |
+| `accessControlHeader.blockComparisonTime` | 1..1 | `Provenance.recorded` | OK | Dokumentationstidpunkt, i följesedeln. |
 
 ### Affärsregler
 
@@ -139,5 +141,4 @@ Regler som inte kan uttryckas i profilerna beskrivs i JoL-on-FHIR under [Regler 
 Följande hanteras inte i denna version av IG:n:
 
 - **Sökparametrar.** Sökning på patient, vårdgivare, vårdenhet och typ av fast kontakt beskrivs i en senare version, tillsammans med övriga interaktioner.
-- **Header- och spärrinformation.** Hur personuppgiftsansvar och spärrkontroll uttrycks i FHIR är en gemensam fråga för samverkansinfrastrukturen och hanteras inte i 1177-on-FHIR.
 - **Hälsoärende.** Filtrering på och koppling till hälsoärende ingår inte.

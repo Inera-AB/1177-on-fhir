@@ -25,6 +25,7 @@ Usage: #definition
 * rest[0].resource[0].searchParam[0].name = "subject"
 * rest[0].resource[0].searchParam[0].definition = "http://hl7.org/fhir/SearchParameter/CareTeam-subject"
 * rest[0].resource[0].searchParam[0].type = #reference
+* rest[0].resource[0].searchParam[0].documentation = "Med modifieraren :identifier och invånarens personnummer som URI, till exempel subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212."
 * rest[0].resource[0].searchParam[1].name = "category"
 * rest[0].resource[0].searchParam[1].definition = "http://hl7.org/fhir/SearchParameter/CareTeam-category"
 * rest[0].resource[0].searchParam[1].type = #token

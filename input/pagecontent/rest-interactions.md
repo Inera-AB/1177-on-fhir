@@ -1,15 +1,22 @@
-REST-interaktioner och sökparametrar för 1177-on-FHIR tas fram tillsammans med lösningsarkitekturen och är inte fastställda i denna version.
+Sökningen nedan följer principerna för 1177. Övriga interaktioner tas fram tillsammans med lösningsarkitekturen.
 
 ---
 
-### Vägledande sökning
+### Sökning efter fasta kontakter
 
-En konsument som vill hämta en invånares fasta kontakter söker på `CareTeam` med invånaren och kategorin fast kontakt. Med standardparametrar i FHIR kan det uttryckas på två sätt:
+En konsument som vill hämta en invånares fasta kontakter söker på `CareTeam` med invånarens personnummer, kategorin fast kontakt och följesedlarna:
 
-- uppslag av `Patient` följt av sökning med referens:  
-  `GET [base]/CareTeam?subject=Patient/[id]&category=https://fhir.inera.se/ig/jol-on-fhir/CodeSystem/typ-av-careteam-cs|fast-kontakt`
-- kedjad sökning på personnummer:  
-  `GET [base]/CareTeam?subject:Patient.identifier=http://electronichealth.se/identifier/personnummer|[personnummer]&category=https://fhir.inera.se/ig/jol-on-fhir/CodeSystem/typ-av-careteam-cs|fast-kontakt`
+```
+GET [base]/CareTeam?subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212
+    &category=fast-kontakt
+    &_revinclude=Provenance:target
+```
+
+| Parameter | Innehåll |
+|---|---|
+| `subject:identifier` | Invånarens personnummer som URI, `system|värde`. Producenten behöver inte ha en Patient-resurs för invånaren. |
+| `category` | `fast-kontakt`. Producenten SKA också godta koden med system, `https://fhir.inera.se/ig/jol-on-fhir/CodeSystem/typ-av-careteam-cs|fast-kontakt`. |
+| `_revinclude=Provenance:target` | Följesedeln med informationsägare enligt [Inera PDL och SVOD](https://fhir.inera.se/ig/inera-pdl-svod/provenance.html). SKA stödjas. |
 
 Kategorin behövs för att skilja fasta kontakter från team, eftersom båda profilerna bygger på `CareTeam`.
 
